@@ -1,0 +1,4 @@
+# Shiki reviewer — high effort, read-only review and analysis
+description = "Fresh-context read-only review, root cause, architecture tradeoffs"
+default_capability_mode = "read-only"
+reasoning_effort = "high"

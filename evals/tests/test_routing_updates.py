@@ -117,12 +117,12 @@ class RoutingUpdateTests(unittest.TestCase):
             root = Path(directory)
             adapter = GrokAdapter()
             snapshot = adapter.snapshot(M.REPO, root)
-            self.assertIn("grok/roles/qa-runner.toml", snapshot["hashes"])
+            self.assertIn("grok/roles/reviewer.toml", snapshot["hashes"])
             work = root / "work"
             work.mkdir()
             adapter.prepare(work, Path(snapshot["path"]), "low")
-            self.assertIn(".grok/roles/qa-runner.toml", adapter.injected_paths(work))
-            self.assertEqual((work / ".grok/roles/qa-runner.toml").read_text(), (M.REPO / "grok/roles/qa-runner.toml").read_text())
+            self.assertIn(".grok/roles/reviewer.toml", adapter.injected_paths(work))
+            self.assertEqual((work / ".grok/roles/reviewer.toml").read_text(), (M.REPO / "grok/roles/reviewer.toml").read_text())
 
     def test_grok_1024_lifecycle_uses_spawn_identity_and_metadata(self):
         import tempfile
@@ -232,7 +232,7 @@ class ModelInheritanceTests(unittest.TestCase):
             with tempfile.TemporaryDirectory() as directory:
                 snapshot = adapter.snapshot(M.REPO, Path(directory))
                 declared = adapter.declared_runtime(Path(snapshot['path']))
-                self.assertEqual(set(declared), {'deep-reasoner', 'fast-worker', 'qa-runner'})
+                self.assertEqual(set(declared), {'reviewer'})
                 self.assertTrue(all(row['model'] == 'inherit' for row in declared.values()))
 
     def test_inheritance_does_not_claim_runtime_proof(self):

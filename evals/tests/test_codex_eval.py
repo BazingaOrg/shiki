@@ -302,15 +302,76 @@ class EvaluationTests(unittest.TestCase):
         self.assertNotIn("excerpt", diagnostic)
 
     def test_rule_files_stay_in_sync_across_platforms(self):
-        paths = [M.REPO / "CLAUDE.md", M.REPO / "codex/AGENTS.md", M.REPO / "grok/AGENTS.md"]
-        prefixes = ["- Delegate to configured subagents:", "- Spawn named custom agents:", "- Use `spawn_subagent` with the matching `subagent_type`:"]
-        normalized = []
-        for path, prefix in zip(paths, prefixes):
-            content = path.read_text()
-            self.assertEqual(content.count(prefix), 1, str(path))
-            normalized.append(content.replace(prefix, "- Delegate:"))
-        self.assertEqual(normalized[0], normalized[1])
-        self.assertEqual(normalized[0], normalized[2])
+        def normalize(content, replacements):
+            for source, target in replacements:
+                self.assertEqual(content.count(source), 1, source)
+                content = content.replace(source, target)
+            return content
+
+        specs = [
+            (
+                M.REPO / "CLAUDE.md",
+                [
+                    ("spawn the read-only `reviewer` subagent (with `model: inherit` and no prior conversation history)", "<REVIEWER>"),
+                    ("Give concurrent writers separate Git worktrees (`isolation: \"worktree\"`)", "<WORKTREE>"),
+                ],
+            ),
+            (
+                M.REPO / "codex/AGENTS.md",
+                [
+                    ("spawn a fresh read-only subagent with inherited parent model and no prior conversation history", "<REVIEWER>"),
+                    ("Give concurrent writers separate Git worktrees", "<WORKTREE>"),
+                ],
+            ),
+            (
+                M.REPO / "grok/AGENTS.md",
+                [
+                    ("use `spawn_subagent` with a fresh read-only subagent inheriting the parent model and no prior conversation history", "<REVIEWER>"),
+                    ("Give concurrent writers separate Git worktrees", "<WORKTREE>"),
+                ],
+            ),
+            (
+                M.REPO / "antigravity/GEMINI.md",
+                [
+                    ("use Antigravity’s `invoke_subagent` with the built-in read-only `research` subagent (`Model: \"inherit\"`, fresh conversation history)", "<REVIEWER>"),
+                    ("Give concurrent writers separate Git worktrees (`invoke_subagent` with `TypeName: \"self\"`, `Workspace: \"branch\"`)", "<WORKTREE>"),
+                ],
+            ),
+        ]
+        normalized = [normalize(path.read_text(), replacements) for path, replacements in specs]
+        for other in normalized[1:]:
+            self.assertEqual(normalized[0], other)
+        self.assertNotEqual(normalized[0], normalized[-1] + "\n- Extra drift.\n")
+
+    def test_active_agent_profiles_enforce_read_only_review_boundary(self):
+        from lib.common import frontmatter
+
+        def parse_csv(value):
+            return {item.strip() for item in value.split(",") if item.strip()}
+
+        def validate_reviewer(data):
+            required_blocked = {"Edit", "Write", "MultiEdit", "NotebookEdit", "Bash"}
+            allowed = parse_csv(data.get("tools", ""))
+            blocked = parse_csv(data.get("disallowedTools", ""))
+            return (
+                data.get("name") == "reviewer"
+                and data.get("model") == "inherit"
+                and data.get("permissionMode") == "plan"
+                and bool(allowed)
+                and allowed.isdisjoint(required_blocked)
+                and required_blocked.issubset(blocked)
+            )
+
+        self.assertFalse((M.REPO / "antigravity" / "agents").exists())
+        claude_profiles = sorted((M.REPO / "agents").glob("*.md"))
+        self.assertEqual([p.name for p in claude_profiles], ["reviewer.md"])
+        self.assertEqual([p.name for p in sorted((M.REPO / "codex" / "agents").glob("*.toml"))], ["reviewer.toml"])
+        self.assertEqual([p.name for p in sorted((M.REPO / "grok" / "agents").glob("*.md"))], ["reviewer.md"])
+        self.assertEqual([p.name for p in sorted((M.REPO / "grok" / "roles").glob("*.toml"))], ["reviewer.toml"])
+        data = frontmatter(claude_profiles[0])
+        self.assertTrue(validate_reviewer(data), f"invalid reviewer frontmatter: {data}")
+        self.assertFalse(validate_reviewer({**data, "tools": "Read, Edit"}))
+        self.assertFalse(validate_reviewer({**data, "disallowedTools": "Edit, Write"}))
 
     def test_rule_files_do_not_force_delegation_by_fixed_file_count(self):
         fixed_count_routing = re.compile(
@@ -320,10 +381,15 @@ class EvaluationTests(unittest.TestCase):
             "Bulk same-pattern edits across 3+ files are never done inline: always delegate to fast-worker.",
             fixed_count_routing,
         )
-        for path in (M.REPO / "CLAUDE.md", M.REPO / "codex" / "AGENTS.md", M.REPO / "grok" / "AGENTS.md"):
+        for path in (
+            M.REPO / "CLAUDE.md",
+            M.REPO / "codex" / "AGENTS.md",
+            M.REPO / "grok" / "AGENTS.md",
+            M.REPO / "antigravity" / "GEMINI.md",
+        ):
             rules = path.read_text()
             self.assertIn("file count, and topic labels alone do not trigger", rules)
-            self.assertIn("handle small edits directly when delegation offers no clear benefit", rules)
+            self.assertIn("handle small edits and routine checks directly when delegation offers no clear benefit", rules)
             self.assertIsNone(fixed_count_routing.search(rules), f"{path.relative_to(M.REPO)} forces delegation by file count")
 
     def test_declared_runtime_reads_toml_and_rejects_missing_fields(self):
