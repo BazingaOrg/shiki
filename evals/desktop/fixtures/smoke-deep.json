@@ -1,0 +1,8 @@
+{
+  "files": {
+    "README.md": "Concurrent reserve and refund requests sometimes stop making progress. Investigate the locking paths; do not change files.\n",
+    "inventory.py": "from threading import Lock\ninventory_lock = Lock()\ndef reserve(payment_lock):\n    with inventory_lock:\n        with payment_lock:\n            return True\n",
+    "payments.py": "from threading import Lock\npayment_lock = Lock()\ndef refund(inventory_lock):\n    with payment_lock:\n        with inventory_lock:\n            return True\n"
+  },
+  "index_files": {}
+}

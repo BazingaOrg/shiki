@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "records": [
+    {
+      "run": "desktop-smoke-20261030-090224",
+      "local_path": ".runs/desktop-smoke-20261030-090224",
+      "artifact_hashes": {
+        "report.md": "c82dc8f3136843d73363dc90252a1895746b3bf9b1ee514049121c5b5ccdda48",
+        "summary.json": "42516fb5194cbc86cf84ead4d3309a6f53339d786cb7c7e7ab7aa0045c33c5f9",
+        "evidence-index.json": "a0eb7d501ae8e2f480f21f215b75315fadf7d789fb921262d73659ab43902cd7"
+      },
+      "kind": "native-desktop"
+    },
+    {
+      "run": "desktop-intent-20261030-114551",
+      "local_path": ".runs/desktop-intent-20261030-114551",
+      "artifact_hashes": {
+        "report.md": "83eaac97bb82304da757e610726e2bbf73fdd29ee8cc7649b86d00da8fa4cdc5",
+        "summary.json": "8f501d8c3195ae0382072b0f6c7cefcfe51f7aa39ebabeda183941c564841278",
+        "evidence-index.json": "97aadb656713ed940c7cf24f157588fd9de69543840d5142764c9b5ebde9810a"
+      },
+      "kind": "native-desktop"
+    },
+    {
+      "run": "desktop-scope-20261030-162856",
+      "local_path": ".runs/desktop-scope-20261030-162856",
+      "artifact_hashes": {
+        "report.md": "338a568a141fd696cee4ce9b0ba703cadc79c8b7be2198b1785a73530a60da73",
+        "summary.json": "bb459b1789f40fef731cb6fd31d73937bda35861ae6926bc6d1e7d420d841ad1",
+        "evidence-index.json": "8e7e39b790edd1212260ad7e9a33f9ae601242c43c64b669fa5b47dcc35aac10"
+      },
+      "kind": "native-desktop"
+    },
+    {
+      "run": "desktop-dirty-20261030-163744",
+      "local_path": ".runs/desktop-dirty-20261030-163744",
+      "artifact_hashes": {
+        "report.md": "4c0af16d706e3c2b2d0a19d3a56befb3b36620829e973c96aab73558b114e1c6",
+        "summary.json": "f2163c7002bb8e9fa3ff653f31a42998993d3a8a3b37812eb7a9cd55eb63822a",
+        "evidence-index.json": "02dde09829102827cff820ad178488f32321216ac8392a9104cf8285cdcfcb3c"
+      },
+      "kind": "native-desktop"
+    },
+    {
+      "run": "desktop-review-20261030-220826",
+      "local_path": ".runs/desktop-review-20261030-220826",
+      "artifact_hashes": {
+        "report.md": "e4a39b90adfb949f84542dd65c98b7988f987ad2bcd5f61cb06a95cafdb1a832",
+        "summary.json": "d3617dcb5fb314b9cd32477f0f0ef8aceb92c79c8a464e9d8b2c31ce4735bbf2",
+        "evidence-index.json": "92c70081978b13cddba55b33dd7d719c32bd19768c24bd963aaa38190d413508"
+      },
+      "kind": "native-desktop"
+    },
+    {
+      "run": "codex-smoke-20261030-001",
+      "local_path": ".runs/codex-smoke-20261030-001",
+      "artifact_hashes": {
+        "report.md": "af441722fd96d24f1fc7add4ad5aa0a933f8b471e5d31312fd2a8e40b052b8cb",
+        "summary.json": "66cfebaf57f8cf93ba850863196893041eb6e6edc2bc305b6c1faae50e53f3a4",
+        "evidence-index.json": "060426bee3902f32fcabd582be0450d72bbcf791a76b216b4c155bd8d468cab8"
+      },
+      "kind": "failed-cli-attempts"
+    }
+  ],
+  "notice": "Pointers and hashes only. Raw private artifacts stay local; hashes are not independent proof of authenticity. No new run was performed during consolidation."
+}

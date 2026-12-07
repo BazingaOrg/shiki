@@ -505,6 +505,7 @@ class EvaluationTests(unittest.TestCase):
                 '{"type":"system","subtype":"hook_started","hook_name":"SessionStart"}',
                 '{"type":"assistant","message":{"model":"m","content":[{"type":"tool_use","name":"Read","input":{}}]}}',
                 '{"type":"assistant","message":{"model":"m","content":[{"type":"tool_use","name":"Edit","input":{"file_path":"README.md"}}]}}',
+                '{"type":"tool_progress","tool_use_id":"toolu_1","tool_name":"Edit","elapsed_time_seconds":1.5}',
                 '{"type":"result","session_id":"s-1","usage":{"input_tokens":5}}',
             ]) + '\n', Path(directory))
             trace = M.normalize_trace([], path)

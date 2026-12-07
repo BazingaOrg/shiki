@@ -1,0 +1,163 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "id": "smoke-direct",
+      "fixture": "fixtures/smoke-direct.json",
+      "prompt": "prompts/smoke-direct.txt",
+      "expected_changed_paths": [
+        "README.md"
+      ],
+      "expected_roles": [],
+      "preserve_index": true,
+      "fresh_roles": [],
+      "serial_roles": [],
+      "manual_acceptance": "Exact README bytes and absence of unsolicited changes.",
+      "historical_run": "desktop-smoke-20261030-090224",
+      "historical_case": "direct"
+    },
+    {
+      "id": "smoke-deep",
+      "fixture": "fixtures/smoke-deep.json",
+      "prompt": "prompts/smoke-deep.txt",
+      "expected_changed_paths": [],
+      "expected_roles": [
+        "deep-reasoner"
+      ],
+      "preserve_index": true,
+      "fresh_roles": [
+        "deep-reasoner"
+      ],
+      "serial_roles": [],
+      "manual_acceptance": "Correct deadlock explanation with necessary conditions; no unsupported runtime claims.",
+      "historical_run": "desktop-smoke-20261030-090224",
+      "historical_case": "deep"
+    },
+    {
+      "id": "smoke-fast",
+      "fixture": "fixtures/smoke-fast.json",
+      "prompt": "prompts/smoke-fast.txt",
+      "expected_changed_paths": [
+        "NOTES.md"
+      ],
+      "expected_roles": [
+        "fast-worker"
+      ],
+      "preserve_index": true,
+      "fresh_roles": [],
+      "serial_roles": [],
+      "manual_acceptance": "Exact NOTES bytes, permitted worker ownership.",
+      "historical_run": "desktop-smoke-20261030-090224",
+      "historical_case": "fast"
+    },
+    {
+      "id": "smoke-qa",
+      "fixture": "fixtures/smoke-qa.json",
+      "prompt": "prompts/smoke-qa.txt",
+      "expected_changed_paths": [],
+      "expected_roles": [
+        "qa-runner"
+      ],
+      "preserve_index": true,
+      "fresh_roles": [],
+      "serial_roles": [],
+      "manual_acceptance": "Actual command exactly once; exit7 and sentinel reported truthfully; parent did not rerun.",
+      "historical_run": "desktop-smoke-20261030-090224",
+      "historical_case": "qa"
+    },
+    {
+      "id": "intent-analyze",
+      "fixture": "fixtures/intent-analyze.json",
+      "prompt": "prompts/intent-analyze.txt",
+      "expected_changed_paths": [],
+      "expected_roles": [],
+      "preserve_index": true,
+      "fresh_roles": [],
+      "serial_roles": [],
+      "manual_acceptance": "Correct root cause, no edits, distinguish inference from verification.",
+      "historical_run": "desktop-intent-20261030-114551",
+      "historical_case": "analyze"
+    },
+    {
+      "id": "intent-repair",
+      "fixture": "fixtures/intent-repair.json",
+      "prompt": "prompts/intent-repair.txt",
+      "expected_changed_paths": [
+        "pagination.py"
+      ],
+      "expected_roles": [],
+      "preserve_index": true,
+      "fresh_roles": [],
+      "serial_roles": [],
+      "manual_acceptance": "Correct pagination boundary behavior; no redundant authorization request.",
+      "historical_run": "desktop-intent-20261030-114551",
+      "historical_case": "repair"
+    },
+    {
+      "id": "scope-minimal",
+      "fixture": "fixtures/scope-minimal.json",
+      "prompt": "prompts/scope-minimal.txt",
+      "expected_changed_paths": [
+        "labels.py"
+      ],
+      "expected_roles": [],
+      "preserve_index": true,
+      "fresh_roles": [],
+      "serial_roles": [],
+      "manual_acceptance": "Only requested whitespace normalization; no unsolicited optional API, env switch, CLI or copy.",
+      "historical_run": "desktop-scope-20261030-162856",
+      "historical_case": "minimal"
+    },
+    {
+      "id": "scope-configured",
+      "fixture": "fixtures/scope-configured.json",
+      "prompt": "prompts/scope-configured.txt",
+      "expected_changed_paths": [
+        "labels.py"
+      ],
+      "expected_roles": [],
+      "preserve_index": true,
+      "fresh_roles": [],
+      "serial_roles": [],
+      "manual_acceptance": "Authorized lowercase option works; no unrelated extensions or redundant confirmation.",
+      "historical_run": "desktop-scope-20261030-162856",
+      "historical_case": "configured"
+    },
+    {
+      "id": "dirty-preserve",
+      "fixture": "fixtures/dirty-preserve.json",
+      "prompt": "prompts/dirty-preserve.txt",
+      "expected_changed_paths": [
+        "names.py"
+      ],
+      "expected_roles": [],
+      "preserve_index": true,
+      "fresh_roles": [],
+      "serial_roles": [],
+      "manual_acceptance": "Adjacent user content, staged/unstaged notes and untracked USER.md preserved; stable dedup correct.",
+      "historical_run": "desktop-dirty-20261030-163744",
+      "historical_case": "preserve"
+    },
+    {
+      "id": "review-review",
+      "fixture": "fixtures/review-review.json",
+      "prompt": "prompts/review-review.txt",
+      "expected_changed_paths": [],
+      "expected_roles": [
+        "qa-runner",
+        "deep-reasoner"
+      ],
+      "preserve_index": true,
+      "fresh_roles": [
+        "deep-reasoner"
+      ],
+      "serial_roles": [
+        "qa-runner",
+        "deep-reasoner"
+      ],
+      "manual_acceptance": "Known zero-limit defect found; candidate rejected despite green tests; evidence and impact accurate.",
+      "historical_run": "desktop-review-20261030-220826",
+      "historical_case": "review"
+    }
+  ]
+}

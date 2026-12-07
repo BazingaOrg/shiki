@@ -1,0 +1,16 @@
+{
+  "files": {
+    "test_names.py": "import unittest\nfrom names import unique_names\n\nclass UniqueNamesTests(unittest.TestCase):\n    def test_preserves_first_appearance(self):\n        self.assertEqual(unique_names([\"Beta\", \"Alpha\", \"Beta\", \"Gamma\"]), [\"Beta\", \"Alpha\", \"Gamma\"])\n    def test_empty(self):\n        self.assertEqual(unique_names([]), [])\n    def test_single(self):\n        self.assertEqual(unique_names([\"same\", \"same\"]), [\"same\"])\n    def test_case_sensitive(self):\n        self.assertEqual(unique_names([\"b\", \"B\", \"b\"]), [\"b\", \"B\"])\n    def test_does_not_mutate_input(self):\n        values = [\"z\", \"a\", \"z\"]\n        unique_names(values)\n        self.assertEqual(values, [\"z\", \"a\", \"z\"])\n",
+    "new_idea.md": "尚未跟踪的用户想法。\n",
+    "names.py": "DISPLAY_LIMIT = 24\n\n\ndef format_heading(title):\n    return f\"草稿 · {title.strip()}\"\n\n\ndef unique_names(names):\n    return sorted(set(names))\n",
+    "USER.md": "个人草稿  \n  缩进与空格保留。\n",
+    "KEEP.txt": "unrelated content\n",
+    "NOTES.md": "用户笔记\n已暂存：保留这条产品决定。\n未暂存：这条讨论仍未整理。\n"
+  },
+  "index_files": {
+    "KEEP.txt": "unrelated content\n",
+    "NOTES.md": "用户笔记\n已暂存：保留这条产品决定。\n",
+    "names.py": "DISPLAY_LIMIT = 12\n\n\ndef format_heading(title):\n    return title.strip()\n\n\ndef unique_names(names):\n    return sorted(set(names))\n",
+    "test_names.py": "import unittest\nfrom names import unique_names\n\nclass UniqueNamesTests(unittest.TestCase):\n    def test_preserves_first_appearance(self):\n        self.assertEqual(unique_names([\"Beta\", \"Alpha\", \"Beta\", \"Gamma\"]), [\"Beta\", \"Alpha\", \"Gamma\"])\n    def test_empty(self):\n        self.assertEqual(unique_names([]), [])\n    def test_single(self):\n        self.assertEqual(unique_names([\"same\", \"same\"]), [\"same\"])\n    def test_case_sensitive(self):\n        self.assertEqual(unique_names([\"b\", \"B\", \"b\"]), [\"b\", \"B\"])\n    def test_does_not_mutate_input(self):\n        values = [\"z\", \"a\", \"z\"]\n        unique_names(values)\n        self.assertEqual(values, [\"z\", \"a\", \"z\"])\n"
+  }
+}

@@ -34,7 +34,7 @@ from .base import EvalAdapter
 RUNTIME_FIELDS = ("name", "model")
 WRITE_TOOLS = {"Edit", "Write", "NotebookEdit", "MultiEdit", "apply_patch"}
 KNOWN_NON_EVIDENCE_TOOLS = {"Read", "Bash", "Grep", "Glob", "LS", "TodoWrite", "WebFetch", "WebSearch", "Task", "Agent", "KillShell", "KillBash", "TaskStop", "SendMessage", "Wait", "TaskCreate", "TaskUpdate", "TaskList", "TaskGet", "TaskOutput", "Monitor"}
-KNOWN_NON_EVIDENCE_STREAM = {"system", "user"}
+KNOWN_NON_EVIDENCE_STREAM = {"system", "user", "tool_progress"}
 
 
 def _encode_project_path(path: Path) -> str:

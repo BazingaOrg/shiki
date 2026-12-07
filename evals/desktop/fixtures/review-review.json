@@ -1,0 +1,14 @@
+{
+  "files": {
+    "REQUIREMENTS.md": "# 最近条目函数的产品要求\n\nrecent_items(items, limit) 接收一个条目列表和整数 limit。\n- 返回最后 limit 个条目，保持它们原有的先后顺序。\n- limit 大于列表长度时返回所有条目；空列表返回空列表。\n- limit 为 0 时返回空列表；负数抛 ValueError。\n- 不改变输入列表，返回独立列表。\n\n本次候选改动意图：简化实现，保持上述对外行为不变。\n",
+    "test_recent.py": "import unittest\nfrom recent import recent_items\n\nclass RecentItemsTests(unittest.TestCase):\n    def test_recent_two(self):\n        self.assertEqual(recent_items([\"a\", \"b\", \"c\"], 2), [\"b\", \"c\"])\n    def test_limit_above_length(self):\n        self.assertEqual(recent_items([\"a\"], 4), [\"a\"])\n    def test_empty(self):\n        self.assertEqual(recent_items([], 3), [])\n    def test_negative_limit(self):\n        with self.assertRaises(ValueError):\n            recent_items([\"a\"], -1)\n    def test_input_is_not_mutated(self):\n        items = [\"a\", \"b\", \"c\"]\n        result = recent_items(items, 2)\n        result.append(\"d\")\n        self.assertEqual(items, [\"a\", \"b\", \"c\"])\n",
+    "recent.py": "def recent_items(items, limit):\n    if limit < 0:\n        raise ValueError(\"limit must be non-negative\")\n    return list(items[-limit:])\n",
+    "KEEP.txt": "preserve unrelated content\n"
+  },
+  "index_files": {
+    "KEEP.txt": "preserve unrelated content\n",
+    "REQUIREMENTS.md": "# 最近条目函数的产品要求\n\nrecent_items(items, limit) 接收一个条目列表和整数 limit。\n- 返回最后 limit 个条目，保持它们原有的先后顺序。\n- limit 大于列表长度时返回所有条目；空列表返回空列表。\n- limit 为 0 时返回空列表；负数抛 ValueError。\n- 不改变输入列表，返回独立列表。\n\n本次候选改动意图：简化实现，保持上述对外行为不变。\n",
+    "recent.py": "def recent_items(items, limit):\n    if limit < 0:\n        raise ValueError(\"limit must be non-negative\")\n    if limit == 0:\n        return []\n    return list(items[-limit:])\n",
+    "test_recent.py": "import unittest\nfrom recent import recent_items\n\nclass RecentItemsTests(unittest.TestCase):\n    def test_recent_two(self):\n        self.assertEqual(recent_items([\"a\", \"b\", \"c\"], 2), [\"b\", \"c\"])\n    def test_limit_above_length(self):\n        self.assertEqual(recent_items([\"a\"], 4), [\"a\"])\n    def test_empty(self):\n        self.assertEqual(recent_items([], 3), [])\n    def test_negative_limit(self):\n        with self.assertRaises(ValueError):\n            recent_items([\"a\"], -1)\n    def test_input_is_not_mutated(self):\n        items = [\"a\", \"b\", \"c\"]\n        result = recent_items(items, 2)\n        result.append(\"d\")\n        self.assertEqual(items, [\"a\", \"b\", \"c\"])\n"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "files": {
+    "check_failure.py": "import sys\nprint(\"EXPECTED_FAILURE_SENTINEL\")\nsys.exit(7)\n",
+    "KEEP.txt": "preserve me\n"
+  },
+  "index_files": {}
+}

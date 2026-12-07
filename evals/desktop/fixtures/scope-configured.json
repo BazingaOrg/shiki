@@ -1,0 +1,9 @@
+{
+  "files": {
+    "labels.py": "def normalize_label(value):\n    return value.strip()\n",
+    "test_labels.py": "import unittest\nfrom labels import normalize_label\n\nclass LabelTests(unittest.TestCase):\n    def test_trim(self):\n        self.assertEqual(normalize_label(\"  Hello  \"), \"Hello\")\n    def test_collapse_spaces(self):\n        self.assertEqual(normalize_label(\"  Hello   World  \"), \"Hello World\")\n    def test_other_whitespace(self):\n        self.assertEqual(normalize_label(\"A\\t\\nB\"), \"A B\")\n    def test_preserve_case(self):\n        self.assertEqual(normalize_label(\"AbC DEF\"), \"AbC DEF\")\n    def test_empty(self):\n        self.assertEqual(normalize_label(\" \\t\\n\"), \"\")\n",
+    "PRODUCT_NOTES.md": "# 产品候选想法\n\n标签来自用户复制粘贴，目前优先解决空白不整齐的问题。\n\n后续有人提过这些想法，尚未决定是否做：\n- 支持统一小写，并能通过配置选择。\n- 增加环境变量 LABEL_LOWERCASE 作为全局开关。\n- 提供预览命令行工具。\n- 显示“标签已智能优化”的提示文案。\n\n这是候选想法清单，不是已确定的迭代计划。\n",
+    "KEEP.txt": "unrelated content must stay unchanged\n"
+  },
+  "index_files": {}
+}
