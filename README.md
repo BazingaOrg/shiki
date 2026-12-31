@@ -6,7 +6,7 @@
 
 ## 规则原则
 
-入口按十条原则组织：目标优先、尊重意图、小步交付、保护所有权、先诊断、可重复验证、独立协作、凭证据发布、准确表达、保持指令精简。每条原则都有明确动作和边界；“看看”只分析，“修改”才实施，提交和发布需要对应授权。
+入口按九条常驻原则组织：目标优先、尊重意图、小步交付、保护所有权、先诊断、可重复验证、独立协作、凭证据发布、准确表达（规则审计与精简策略已下沉至按需 `audit-agent-instructions` Skill）。每条原则都有明确动作和边界；“看看”只分析，“修改”才实施，提交和发布需要对应授权。
 
 各客户端模板保持自包含，适合复制安装；只保留平台委派方式的差异。设计依据、需求映射及对抗验收见 [规则的写法与验收](./docs/working-principles.md)。规则不是权限隔离，验证工具也不能自动证明模型会遵守所有规则。
 
@@ -158,6 +158,8 @@ cp -i agents/reviewer.md ~/.claude/agents/reviewer.md
 
 如需只在单个项目中使用 agent，也可以将定义放到目标项目的 `.claude/agents/` 目录。
 
+如需将部分确定性检查（`git diff --check`、`USER.md`/密钥/force-push 早期防呆）机械化为 Claude Code 本地 hooks，可按需参考 [hooks/claude/README.md](./hooks/claude/README.md)（仅限 Claude Code，不会自动安装）。
+
 ### Codex
 
 安装只读审查角色：
@@ -252,6 +254,8 @@ agents = false
 ├── CLAUDE.md                    # Claude Code 编排与工程规则模板
 ├── agents/                      # Claude Code 只读审查角色定义
 │   └── reviewer.md
+├── hooks/
+│   └── claude/                  # 可选的 Claude Code PreToolUse/Stop hook 模板
 ├── CODEX.md                     # Codex 侧扩展说明（可选/历史归档）
 ├── codex/
 │   ├── AGENTS.md                # Codex 编排与工程规则模板

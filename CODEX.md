@@ -6,12 +6,10 @@
 
 | 角色 | 模型 | effort | 职责 |
 | --- | --- | --- | --- |
-| 主模型 | 用户选择 | 当前会话 | 判断与整合 |
-| deep-reasoner | 默认继承 | high | 只读调查或独立审查 |
-| fast-worker | 默认继承 | medium | 有界机械实施 |
-| qa-runner | 默认继承 | low | 运行指定检查，不修源码 |
+| 主模型 | 用户选择 | 当前会话 | 判断、实施与整合 |
+| reviewer | 默认继承 | high | 新鲜上下文只读调查或独立审查 |
 
-角色 TOML 省略 `model`，保留职责和推理强度。轻量角色不表示必须使用较弱模型。测试设计与覆盖判断由主模型负责；独立审查使用全新上下文。
+角色 TOML 省略 `model`，保留职责和推理强度。仓库当前已收口为单一只读 `reviewer`（历史 `evals/` 套件与 fixtures 仍保留旧三角色合同用于评测器回归）。测试设计与覆盖判断由主模型负责；独立审查使用全新上下文。
 
 ## 安装
 
@@ -19,9 +17,7 @@
 
 ```bash
 mkdir -p ~/.codex/agents
-cp -i codex/agents/deep-reasoner.toml ~/.codex/agents/deep-reasoner.toml
-cp -i codex/agents/fast-worker.toml ~/.codex/agents/fast-worker.toml
-cp -i codex/agents/qa-runner.toml ~/.codex/agents/qa-runner.toml
+cp -i codex/agents/reviewer.toml ~/.codex/agents/reviewer.toml
 cp -i codex/AGENTS.md ~/.codex/AGENTS.md
 ```
 
@@ -50,9 +46,9 @@ max_concurrent_threads_per_session = 3
 
 ## 验证
 
-1. 检查安装文件与加载结果；显式要求调用 deep-reasoner，使用 `/agent` 查看子会话。
+1. 检查安装文件与加载结果；显式要求调用 `reviewer`，使用 `/agent` 查看子会话。
 2. 核对实际 model、effort 和 sandbox，不只查看主会话选择器。
-3. 分别测试普通任务直接完成、可选委派、明确独立 QA 后审查。
+3. 分别测试普通任务直接完成与高风险任务先验证后独立只读审查。
 4. 运行 [evals](./evals/README.md) 的 preflight 和 dry-run，再对已支持 CLI 做小规模 live probe。
 
 仓库 Codex adapter 当前只验证到 0.146.x。桌面可选 Astra不代表 PATH 中 CLI 或评测适配已支持新版；更新 CLI 后先验证事件结构，再更新版本门和基线。

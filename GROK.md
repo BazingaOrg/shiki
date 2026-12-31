@@ -6,13 +6,11 @@
 
 | 角色 | 模型 | effort | permission_mode | role capability 默认 |
 | --- | --- | --- | --- | --- |
-| deep-reasoner | 默认继承 | high | plan | read-only |
-| fast-worker | 默认继承 | medium | default | all |
-| qa-runner | 默认继承 | low | default | execute |
+| reviewer | 默认继承 | high | plan | read-only |
 
 角色 frontmatter 省略 `model`。使用父会话模型前检查 `[subagents.models]`、role/persona 和 spawn 覆盖；用实际子会话确认继承。
 
-同一模型通过 effort 区分推理深度。QA 只执行指定检查并报告命令、退出码和失败证据；不设计测试、不修源码。失败由主模型判断：明确问题回实施方，根因不明或重复无进展则调整策略。
+仓库当前已收口为单一只读 `reviewer`（历史 `evals/` 套件与 fixtures 仍保留旧三角色合同用于评测器回归）。失败由主模型判断：明确问题回实施方，根因不明或重复无进展则调整策略。
 
 ## 安装
 
@@ -20,12 +18,8 @@
 
 ```bash
 mkdir -p ~/.grok/agents ~/.grok/roles ~/.grok/rules
-cp -i grok/agents/deep-reasoner.md ~/.grok/agents/deep-reasoner.md
-cp -i grok/agents/fast-worker.md ~/.grok/agents/fast-worker.md
-cp -i grok/agents/qa-runner.md ~/.grok/agents/qa-runner.md
-cp -i grok/roles/deep-reasoner.toml ~/.grok/roles/deep-reasoner.toml
-cp -i grok/roles/fast-worker.toml ~/.grok/roles/fast-worker.toml
-cp -i grok/roles/qa-runner.toml ~/.grok/roles/qa-runner.toml
+cp -i grok/agents/reviewer.md ~/.grok/agents/reviewer.md
+cp -i grok/roles/reviewer.toml ~/.grok/roles/reviewer.toml
 cp -i grok/AGENTS.md ~/.grok/rules/AGENTS.md
 ```
 
@@ -62,7 +56,7 @@ python3 evals/codex_eval.py preflight
 python3 evals/codex_eval.py run --adapter grok --suite plumbing --dry-run
 ```
 
-在 `/config-agents` 或 `/agents` 中确认三个角色，用任务窗检查显式委派的子会话、模型与 effort。再检查普通小任务直接执行，独立核验任务按顺序分派。没有委派不单独构成普通任务失败。
+在 `/config-agents` 或 `/agents` 中确认 `reviewer` 角色，用任务窗检查显式委派的子会话、模型与 effort。再检查普通小任务直接执行，独立核验任务按顺序分派。没有委派不单独构成普通任务失败。
 
 Grok 1.0.24 的 direct 和 qa-runner 短请求已于 2026-09-09 实测：模型为 grok-4.6-build，QA effort 为 low。子任务由父调用结果的 subagent_id 与持久化 metadata 关联，不能按轮询顺序猜测。脱敏结构样本进入 evals 回归；这不等于完整策略套件或其他两个角色已通过 live 验收。
 

@@ -392,6 +392,96 @@ class EvaluationTests(unittest.TestCase):
             self.assertIn("handle small edits and routine checks directly when delegation offers no clear benefit", rules)
             self.assertIsNone(fixed_count_routing.search(rules), f"{path.relative_to(M.REPO)} forces delegation by file count")
 
+    def test_reviewer_profiles_require_evidence_and_allow_clean_pass(self):
+        import tomllib
+
+        required_clauses = (
+            "`file:line`",
+            "trigger condition",
+            "concrete impact",
+            "severity (`P0`–`P3`)",
+            "verification or reproduction clue",
+            '"Questions / Non-blocking"',
+            "never mark `FAIL` on speculation or style",
+            'return `PASS` (or "No P0/P1 findings") directly without padding',
+            "never treat the implementer's conclusions as fact",
+            "never edit files or approve publication",
+        )
+
+        def has_reviewer_precision_contract(text):
+            normalized = " ".join(text.split())
+            return all(clause in normalized for clause in required_clauses)
+
+        codex_reviewer = tomllib.loads((M.REPO / "codex/agents/reviewer.toml").read_text())
+        grok_role = tomllib.loads((M.REPO / "grok/roles/reviewer.toml").read_text())
+        self.assertEqual(codex_reviewer["name"], "reviewer")
+        self.assertEqual(grok_role["default_capability_mode"], "read-only")
+
+        profiles = {
+            "agents/reviewer.md": (M.REPO / "agents/reviewer.md").read_text(),
+            "codex/agents/reviewer.toml": codex_reviewer["developer_instructions"],
+            "grok/agents/reviewer.md": (M.REPO / "grok/agents/reviewer.md").read_text(),
+        }
+        for name, body in profiles.items():
+            self.assertTrue(has_reviewer_precision_contract(body), f"missing reviewer contract in {name}")
+
+        sample = " ".join(profiles["agents/reviewer.md"].split())
+        for clause in required_clauses:
+            self.assertFalse(has_reviewer_precision_contract(sample.replace(clause, "")), f"guard missed missing clause: {clause}")
+
+        verified_clauses = (
+            "reproduction or verification clue",
+            "keep unverified doubts and style preferences separate as non-blocking questions",
+            "Verify findings before fixing",
+            "independently verify each reported defect",
+            "undocumented-intent signal",
+            "Stop early as soon as a round yields no new confirmed blocking (`P0`/`P1`) findings",
+            'returning `PASS` / "No P0/P1 findings" is valid',
+            "Worktrees isolate files, not runtime state, and do not authorize commits or unrestricted installation.",
+            "Resume an existing subagent only for continuity.",
+        )
+
+        def has_verified_review_loop(text):
+            normalized = " ".join(text.split())
+            return all(clause in normalized for clause in verified_clauses)
+
+        verified_skill = (M.REPO / "skills/verified-review/SKILL.md").read_text()
+        self.assertTrue(has_verified_review_loop(verified_skill))
+        for clause in verified_clauses:
+            self.assertFalse(has_verified_review_loop(" ".join(verified_skill.split()).replace(clause, "")), f"guard missed missing skill clause: {clause}")
+
+        audit_clauses = (
+            "Keep only durable preferences, project constraints, and knowledge that cannot be reliably inferred from code",
+            "Record confirmed product decisions and rejected approaches with scope and evidence in project records when useful, replacing superseded guidance in place.",
+        )
+
+        def has_audit_policy(text):
+            normalized = " ".join(text.split())
+            return all(clause in normalized for clause in audit_clauses)
+
+        audit_skill = (M.REPO / "skills/audit-agent-instructions/SKILL.md").read_text()
+        self.assertTrue(has_audit_policy(audit_skill))
+        for clause in audit_clauses:
+            self.assertFalse(has_audit_policy(" ".join(audit_skill.split()).replace(clause, "")), f"guard missed missing audit clause: {clause}")
+
+    def test_always_on_rule_files_respect_size_ceiling(self):
+        max_lines = 54
+        max_bytes = 7500
+
+        def within_ceiling(text):
+            return len(text.splitlines()) <= max_lines and len(text.encode("utf-8")) <= max_bytes
+
+        for path in (
+            M.REPO / "CLAUDE.md",
+            M.REPO / "antigravity/GEMINI.md",
+            M.REPO / "codex/AGENTS.md",
+            M.REPO / "grok/AGENTS.md",
+        ):
+            self.assertTrue(within_ceiling(path.read_text()), f"{path.relative_to(M.REPO)} exceeds size ceiling")
+
+        self.assertFalse(within_ceiling("a" * (max_bytes + 1)))
+        self.assertFalse(within_ceiling("line\n" * (max_lines + 1)))
+
     def test_declared_runtime_reads_toml_and_rejects_missing_fields(self):
         with tempfile.TemporaryDirectory() as directory:
             snap = Path(directory)

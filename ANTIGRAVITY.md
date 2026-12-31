@@ -1,6 +1,6 @@
 # Antigravity App 桌面版配置
 
-桌面端从 [GEMINI.md](./antigravity/GEMINI.md) 加载 Shiki 的十条工作原则。主会话默认直接负责设计、修改、测试与交付，**无需安装自定义三件套子代理**：
+桌面端从 [GEMINI.md](./antigravity/GEMINI.md) 加载 Shiki 的九条常驻工作原则。主会话默认直接负责设计、修改、测试与交付，**无需安装自定义三件套子代理**：
 
 - **独立只读调查 / 新鲜上下文审查**：直接调用 Antigravity 内置的 `research` 子代理（`Model: "inherit"`，自带只读沙箱，支持读文件与只读检索，无文件写入工具）。
 - **并发写入隔离 / 长日志隔离**：按需调用 Antigravity 内置的 `self` 子代理（并发写入使用 `Workspace: "branch"` 创建独立 Git worktree；长测试日志隔离使用 `Workspace: "inherit"`）。
